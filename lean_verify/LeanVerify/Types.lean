@@ -1,12 +1,9 @@
+-- Grounded in humanity-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def humanity_lensUnitCostWei : Nat := 100000
+def humanity_lensMaxCap : Nat := 10000
+def humanity_lensDecimals : Nat := 18
+inductive HumanityLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
